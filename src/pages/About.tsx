@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { CodeDivider } from "@/components/ui/CodeDivider";
 import { TechTag } from "@/components/ui/TechTag";
+import portraitAsset from "@/assets/arnaud-portrait.jpg.asset.json";
 
 const skills = [
   "Systems Architecture",
@@ -38,12 +39,13 @@ export default function About() {
           <div className="grid gap-16 lg:grid-cols-3">
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-6">
-              {/* Identity mark until a personal photo is supplied */}
               <div className="mb-8 opacity-0 animate-fade-in-up stagger-1">
-                <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-lg overflow-hidden border-2 border-primary/30 transition-all duration-300 hover:border-primary">
-                  <div className="w-full h-full flex items-center justify-center bg-muted text-primary font-mono text-4xl" aria-label="Arnaud RAKOTONIRINA initials">
-                    AR
-                  </div>
+                <div className="relative w-40 h-52 md:w-48 md:h-64 rounded-lg overflow-hidden border-2 border-primary/30 transition-all duration-300 hover:border-primary">
+                  <img
+                    src={portraitAsset.url}
+                    alt="Arnaud RAKOTONIRINA"
+                    className="w-full h-full object-cover object-center"
+                  />
                 </div>
               </div>
 
