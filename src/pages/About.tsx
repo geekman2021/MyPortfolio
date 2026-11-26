@@ -41,7 +41,7 @@ export default function About() {
               {/* Identity mark until a personal photo is supplied */}
               <div className="mb-8 opacity-0 animate-fade-in-up stagger-1">
                 <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-lg overflow-hidden border-2 border-primary/30 transition-all duration-300 hover:border-primary">
-                  <div className="w-full h-full flex items-center justify-center bg-muted text-primary font-mono text-4xl" aria-label="Arnaud Rakotonirina initials">
+                  <div className="w-full h-full flex items-center justify-center bg-muted text-primary font-mono text-4xl" aria-label="Arnaud RAKOTONIRINA initials">
                     AR
                   </div>
                 </div>
@@ -49,7 +49,7 @@ export default function About() {
 
               <div className="opacity-0 animate-fade-in-up stagger-1">
                 <p className="text-lg text-foreground leading-relaxed">
-                  I'm <span className="text-primary font-medium">Arnaud Rakotonirina</span>, a developer focused on building systems that scale, perform, and last. 
+                  I'm <span className="text-primary font-medium">Arnaud RAKOTONIRINA</span>, a developer focused on building systems that scale, perform, and last. 
                   I work at the intersection of engineering, product, and design, turning 
                   complex problems into reliable digital solutions.
                 </p>
