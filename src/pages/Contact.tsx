@@ -1,3 +1,4 @@
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { CodeDivider } from "@/components/ui/CodeDivider";
@@ -30,6 +31,7 @@ const socialLinks = [
 ];
 
 export default function Contact() {
+   const { t } = useLanguage();
    const { toast } = useToast();
    const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -41,8 +43,8 @@ export default function Contact() {
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
       toast({
-         title: "Message sent",
-         description: "Thanks for reaching out. I'll get back to you soon.",
+         title: t("Message sent"),
+         description: t("Thanks for reaching out. I'll get back to you soon."),
       });
 
       setIsSubmitting(false);
@@ -55,44 +57,34 @@ export default function Contact() {
             <div className="container">
                {/* Page Header */}
                <div className="max-w-2xl mb-12">
-                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                     Contact
-                  </h1>
-                  <p className="text-muted-foreground leading-relaxed">
-                     Have a project in mind or want to discuss opportunities?
-                     I'm always open to interesting conversations and
-                     collaborations.
-                  </p>
+                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("Contact")}</h1>
+                  <p className="text-muted-foreground leading-relaxed">{t("Have a project in mind or want to discuss opportunities? I'm always open to interesting conversations and collaborations.")}</p>
                </div>
 
                <div className="grid gap-16 lg:grid-cols-2">
                   {/* Contact Form */}
-                  <div>
-                     <CodeDivider label="Send a Message" />
+                  <div className="min-w-0">
+                     <CodeDivider label={t("Send a Message")} />
 
                      <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="space-y-2">
-                           <Label htmlFor="name" className="font-mono text-sm">
-                              Name
-                           </Label>
+                           <Label htmlFor="name" className="font-mono text-sm">{t("Name")}</Label>
                            <Input
                               id="name"
                               name="name"
-                              placeholder="Your name"
+                              placeholder={t("Your name")}
                               required
                               className="bg-card border-border font-mono text-sm"
                            />
                         </div>
 
                         <div className="space-y-2">
-                           <Label htmlFor="email" className="font-mono text-sm">
-                              Email
-                           </Label>
+                           <Label htmlFor="email" className="font-mono text-sm">{t("Email")}</Label>
                            <Input
                               id="email"
                               name="email"
                               type="email"
-                              placeholder="your@email.com"
+                              placeholder={t("your@email.com")}
                               required
                               className="bg-card border-border font-mono text-sm"
                            />
@@ -102,13 +94,11 @@ export default function Contact() {
                            <Label
                               htmlFor="message"
                               className="font-mono text-sm"
-                           >
-                              Message
-                           </Label>
+                           >{t("Message")}</Label>
                            <Textarea
                               id="message"
                               name="message"
-                              placeholder="Tell me about your project..."
+                              placeholder={t("Tell me about your project...")}
                               rows={6}
                               required
                               className="bg-card border-border font-mono text-sm resize-none"
@@ -121,11 +111,9 @@ export default function Contact() {
                            className="font-mono"
                         >
                            {isSubmitting ? (
-                              "Sending..."
+                              t("Sending...")
                            ) : (
-                              <>
-                                 Send Message
-                                 <Send className="ml-2 h-4 w-4" />
+                              <>{t("Send Message")}<Send className="ml-2 h-4 w-4" />
                               </>
                            )}
                         </Button>
@@ -133,8 +121,8 @@ export default function Contact() {
                   </div>
 
                   {/* Social Links */}
-                  <div>
-                     <CodeDivider label="Connect" />
+                  <div className="min-w-0">
+                     <CodeDivider label={t("Connect")} />
 
                      <div className="space-y-6">
                         {socialLinks.map((link) => (
@@ -145,14 +133,14 @@ export default function Contact() {
                               rel="noopener noreferrer"
                               className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:border-primary/50 transition-colors group"
                            >
-                              <div className="flex items-center justify-center w-12 h-12 bg-secondary rounded-lg group-hover:bg-primary/10 transition-colors">
+                              <div className="flex shrink-0 items-center justify-center w-12 h-12 bg-secondary rounded-lg group-hover:bg-primary/10 transition-colors">
                                  <link.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
                               </div>
-                              <div>
+                              <div className="min-w-0">
                                  <p className="font-mono text-sm text-foreground group-hover:text-primary transition-colors">
-                                    {link.label}
+                                    {t(link.label)}
                                  </p>
-                                 <p className="font-mono text-xs text-muted-foreground">
+                                 <p className="font-mono text-xs text-muted-foreground [overflow-wrap:anywhere]">
                                     {link.handle}
                                  </p>
                               </div>
@@ -162,13 +150,8 @@ export default function Contact() {
 
                      {/* Availability */}
                      <div className="mt-8 p-4 bg-card border border-border rounded-lg">
-                        <p className="font-mono text-xs text-muted-foreground mb-2">
-                           Availability
-                        </p>
-                        <p className="text-sm text-foreground">
-                           Currently open to new opportunities and freelance
-                           projects.
-                        </p>
+                        <p className="font-mono text-xs text-muted-foreground mb-2">{t("Availability")}</p>
+                        <p className="text-sm text-foreground">{t("Currently open to new opportunities and freelance projects.")}</p>
                      </div>
                   </div>
                </div>

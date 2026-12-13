@@ -1,3 +1,4 @@
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/project.data";
 
 export default function Home() {
+   const { t } = useLanguage();
    return (
       <Layout>
          {/* Hero Section */}
@@ -16,25 +18,16 @@ export default function Home() {
             <div className="container">
                <div className="max-w-3xl opacity-0 animate-fade-in-up">
                   {/* Code-style label */}
-                  <CodeLabel className="mb-6">Middle Developer</CodeLabel>
+                  <CodeLabel className="mb-6">{t("Middle Developer")}</CodeLabel>
 
                   {/* Headline with typing cursor */}
-                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
-                     Hi, I'm Arnaud RAKOTONIRINA.
-                     <br />
-                     <span className="text-muted-foreground">
-                        I build reliable digital systems
-                     </span>
+                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">{t("Hi, I'm Arnaud RAKOTONIRINA.")}<br />
+                     <span className="text-muted-foreground">{t("I build reliable digital systems")}</span>
                      {/* <TypingCursor /> */}
                   </h1>
 
                   {/* Subheadline */}
-                  <p className="text-lg text-muted-foreground mb-8 max-w-xl leading-relaxed opacity-0 animate-fade-in-up stagger-1">
-                     A developer focused on building products that scale,
-                     perform, and deliver real impact. Working at the
-                     intersection of engineering, product, and design to turn
-                     complex problems into elegant solutions.
-                  </p>
+                  <p className="text-lg text-muted-foreground mb-8 max-w-xl leading-relaxed opacity-0 animate-fade-in-up stagger-1">{t("A developer focused on building products that scale, perform, and deliver real impact. Working at the intersection of engineering, product, and design to turn complex problems into elegant solutions.")}</p>
 
                   {/* CTA */}
                   <div className="opacity-0 animate-fade-in-up stagger-2">
@@ -43,9 +36,7 @@ export default function Home() {
                         size="lg"
                         className="font-mono transition-transform hover:scale-105"
                      >
-                        <Link to="/work">
-                           View Work
-                           <ArrowRight className="ml-2 h-4 w-4" />
+                        <Link to="/work">{t("View Work")}<ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
                      </Button>
                   </div>
@@ -57,21 +48,21 @@ export default function Home() {
          <section className="py-20">
             <div className="container">
                <div className="opacity-0 animate-fade-in-up">
-                  <CodeDivider label="Featured Work" />
+                  <CodeDivider label={t("Featured Work")} />
                </div>
 
                <div className="grid gap-6 md:grid-cols-2">
                   {projects.map((project, index) => (
                      <div
-                        key={project.name}
+                        key={t(project.name)}
                         className={`opacity-0 animate-fade-in-up stagger-${index + 1}`}
                      >
                         <ProjectCard
-                           name={project.name}
+                           name={t(project.name)}
                            slug={project.slug}
-                           description={project.description}
+                           description={t(project.description)}
                            stack={project.stack}
-                           impact={project.impact}
+                           impact={t(project.impact)}
                            className="hover-lift"
                         />
                      </div>
@@ -84,9 +75,7 @@ export default function Home() {
                      to="/work"
                      className="inline-flex items-center font-mono text-sm text-muted-foreground hover:text-primary transition-colors link-underline"
                   >
-                     <span className="text-primary mr-2">{"//"}</span>
-                     View all projects
-                     <ArrowRight className="ml-2 h-4 w-4" />
+                     <span className="text-primary mr-2">{"//"}</span>{t("View all projects")}<ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                </div>
             </div>

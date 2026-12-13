@@ -1,3 +1,4 @@
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { Link } from "react-router-dom";
 import { TechTag } from "./TechTag";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ export function ProjectCard({
    slug,
    className,
 }: ProjectCardProps) {
+   const { t } = useLanguage();
    return (
       <Link to={`/work/${slug}`}>
          <article
@@ -29,16 +31,16 @@ export function ProjectCard({
             )}
          >
             {/* Project Name */}
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between gap-3 mb-2">
                <h3 className="font-mono text-lg font-medium text-foreground group-hover:text-primary transition-colors">
-                  {name}
+                  {t(name)}
                </h3>
-               <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+               <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
             </div>
 
             {/* Description */}
             <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-               {description}
+               {t(description)}
             </p>
 
             {/* Tech Stack */}
@@ -51,8 +53,8 @@ export function ProjectCard({
             {/* Impact */}
             <div className="pt-4 border-t border-border">
                <span className="font-mono text-xs text-primary">
-                  <span className="text-muted-foreground"></span> Impact:{" "}
-                  {impact}
+                  <span className="text-muted-foreground"></span>{t("Impact:")}{" "}
+                  {t(impact)}
                </span>
             </div>
          </article>

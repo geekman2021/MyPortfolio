@@ -11,10 +11,15 @@ import About from "./pages/About";
 import Styleguide from "./pages/Styleguide";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import { ThemeProvider } from "next-themes";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { THEME_KEY } from "@/i18n/preferences";
 
 const queryClient = new QueryClient();
 
 const App = () => (
+   <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey={THEME_KEY} disableTransitionOnChange>
+   <LanguageProvider>
    <QueryClientProvider client={queryClient}>
       <TooltipProvider>
          <Toaster />
@@ -34,6 +39,8 @@ const App = () => (
          </BrowserRouter>
       </TooltipProvider>
    </QueryClientProvider>
+   </LanguageProvider>
+   </ThemeProvider>
 );
 
 export default App;

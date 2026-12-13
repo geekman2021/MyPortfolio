@@ -1,3 +1,4 @@
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { useParams, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { CodeDivider } from "@/components/ui/CodeDivider";
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { getProjectBySlug } from "@/data/project.data";
 
 export default function ProjectDetail() {
+   const { t } = useLanguage();
    const { slug } = useParams<{ slug: string }>();
    const project = slug ? getProjectBySlug(slug) : undefined;
 
@@ -16,17 +18,11 @@ export default function ProjectDetail() {
             <section className="py-20">
                <div className="container">
                   <div className="text-center">
-                     <h1 className="text-3xl font-bold text-foreground mb-4">
-                        Project Not Found
-                     </h1>
-                     <p className="text-muted-foreground mb-8">
-                        The project you're looking for doesn't exist.
-                     </p>
+                     <h1 className="text-3xl font-bold text-foreground mb-4">{t("Project Not Found")}</h1>
+                     <p className="text-muted-foreground mb-8">{t("The project you're looking for doesn't exist.")}</p>
                      <Button asChild>
                         <Link to="/work">
-                           <ArrowLeft className="mr-2 h-4 w-4" />
-                           Back to Work
-                        </Link>
+                           <ArrowLeft className="mr-2 h-4 w-4" />{t("Back to Work")}</Link>
                      </Button>
                   </div>
                </div>
@@ -44,17 +40,15 @@ export default function ProjectDetail() {
                   to="/work"
                   className="inline-flex items-center font-mono text-sm text-muted-foreground hover:text-primary transition-colors mb-8 opacity-0 animate-fade-in-up"
                >
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Back to Work
-               </Link>
+                  <ArrowLeft className="mr-2 h-4 w-4" />{t("Back to Work")}</Link>
 
                {/* Project Header */}
                <div className="mb-12 opacity-0 animate-fade-in-up stagger-1">
                   <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                     {project.name}
+                     {t(project.name)}
                   </h1>
                   <p className="text-lg text-muted-foreground leading-relaxed mb-6 whitespace-pre-line">
-                     {project.fullDescription}
+                     {t(project.fullDescription)}
                   </p>
 
                   {/* Tech Stack */}
@@ -67,29 +61,29 @@ export default function ProjectDetail() {
                   {/* Impact */}
                   <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
                      <span className="font-mono text-sm text-primary">
-                        <span className="text-muted-foreground"></span> Impact:{" "}
-                        {project.impact}
+                        <span className="text-muted-foreground"></span>{t("Impact:")}{" "}
+                        {t(project.impact)}
                      </span>
                   </div>
                </div>
 
                <div className="opacity-0 animate-fade-in-up stagger-2">
-                  <CodeDivider label="Challenges" />
+                  <CodeDivider label={t("Challenges")} />
                </div>
 
                {/* Challenges */}
                <div className="mb-12 opacity-0 animate-fade-in-up stagger-3">
                   <ul className="space-y-3">
                      {project.challenges.map((item) => (
-                        <li key={item.title} className="flex items-start gap-3">
+                        <li key={t(item.title)} className="flex items-start gap-3">
                            <span className="font-mono text-primary mt-1">
                               →
                            </span>
                            <span className="text-muted-foreground">
                               <strong className="text-foreground">
-                                 {item.title} :
+                                 {t(item.title)} :
                               </strong>
-                              {item.text}
+                              {t(item.text)}
                            </span>
                         </li>
                      ))}
@@ -97,22 +91,22 @@ export default function ProjectDetail() {
                </div>
 
                <div className="opacity-0 animate-fade-in-up stagger-3">
-                  <CodeDivider label="Features" />
+                  <CodeDivider label={t("Features")} />
                </div>
 
                {/* Features */}
                <div className="mb-12 opacity-0 animate-fade-in-up stagger-4">
                   <ul className="space-y-3">
                      {project.features.map((item) => (
-                        <li key={item.title} className="flex items-start gap-3">
+                        <li key={t(item.title)} className="flex items-start gap-3">
                            <span className="font-mono text-primary mt-1">
                               ✓
                            </span>
                            <span className="text-muted-foreground">
                               <strong className="text-foreground">
-                                 {item.title} :
+                                 {t(item.title)} :
                               </strong>{" "}
-                              {item.text}
+                              {t(item.text)}
                            </span>
                         </li>
                      ))}
@@ -122,13 +116,9 @@ export default function ProjectDetail() {
                {/* Action Buttons */}
                <div className="flex flex-wrap gap-4 pt-8 border-t border-border opacity-0 animate-fade-in-up stagger-4">
                   <Button variant="outline" className="font-mono" disabled>
-                     <Github className="mr-2 h-4 w-4" />
-                     View Code
-                  </Button>
+                     <Github className="mr-2 h-4 w-4" />{t("View Code")}</Button>
                   <Button variant="outline" className="font-mono" disabled>
-                     <ExternalLink className="mr-2 h-4 w-4" />
-                     Live Demo
-                  </Button>
+                     <ExternalLink className="mr-2 h-4 w-4" />{t("Live Demo")}</Button>
                </div>
             </div>
          </section>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Github, Linkedin, Mail } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 const socialLinks = [
    { href: "https://github.com", icon: Github, label: "GitHub" },
@@ -8,6 +9,7 @@ const socialLinks = [
 ];
 
 export function Footer() {
+   const { t } = useLanguage();
    const currentYear = new Date().getFullYear();
 
    return (
@@ -38,7 +40,7 @@ export function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-muted-foreground hover:text-primary transition-colors"
-                        aria-label={link.label}
+                        aria-label={t(link.label)}
                      >
                         <link.icon className="h-5 w-5" />
                      </a>
