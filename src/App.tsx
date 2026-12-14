@@ -1,25 +1,20 @@
-import { Toaster } from "@/components/ui/toaster";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ScrollToTop } from "@/components/ScrollToTop";
-import Home from "./pages/Home";
-import Work from "./pages/Work";
-import ProjectDetail from "./pages/ProjectDetail";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import About from "./pages/About";
-import Styleguide from "./pages/Styleguide";
 import Contact from "./pages/Contact";
+import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import { ThemeProvider } from "next-themes";
-import { LanguageProvider } from "@/i18n/LanguageProvider";
-import { THEME_KEY } from "@/i18n/preferences";
+import ProjectDetail from "./pages/ProjectDetail";
+import Styleguide from "./pages/Styleguide";
+import Work from "./pages/Work";
 
 const queryClient = new QueryClient();
 
 const App = () => (
-   <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey={THEME_KEY} disableTransitionOnChange>
-   <LanguageProvider>
    <QueryClientProvider client={queryClient}>
       <TooltipProvider>
          <Toaster />
@@ -39,8 +34,6 @@ const App = () => (
          </BrowserRouter>
       </TooltipProvider>
    </QueryClientProvider>
-   </LanguageProvider>
-   </ThemeProvider>
 );
 
 export default App;

@@ -1,4 +1,3 @@
-import { useLanguage } from "@/i18n/LanguageProvider";
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { CodeDivider } from "@/components/ui/CodeDivider";
@@ -8,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Github, Linkedin, Mail, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 const socialLinks = [
    {
@@ -31,7 +31,7 @@ const socialLinks = [
 ];
 
 export default function Contact() {
-   const { t } = useLanguage();
+   const { t } = useTranslation();
    const { toast } = useToast();
    const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -43,8 +43,8 @@ export default function Contact() {
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
       toast({
-         title: t("Message sent"),
-         description: t("Thanks for reaching out. I'll get back to you soon."),
+         title: t("contact.toastDescription"),
+         description: t("."),
       });
 
       setIsSubmitting(false);
@@ -57,34 +57,42 @@ export default function Contact() {
             <div className="container">
                {/* Page Header */}
                <div className="max-w-2xl mb-12">
-                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("Contact")}</h1>
-                  <p className="text-muted-foreground leading-relaxed">{t("Have a project in mind or want to discuss opportunities? I'm always open to interesting conversations and collaborations.")}</p>
+                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                     {t("contact.title")}
+                  </h1>
+                  <p className="text-muted-foreground leading-relaxed">
+                     {t("contact.intro")}
+                  </p>
                </div>
 
                <div className="grid gap-16 lg:grid-cols-2">
                   {/* Contact Form */}
                   <div className="min-w-0">
-                     <CodeDivider label={t("Send a Message")} />
+                     <CodeDivider label={t("contact.sendTitle")} />
 
                      <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="space-y-2">
-                           <Label htmlFor="name" className="font-mono text-sm">{t("Name")}</Label>
+                           <Label htmlFor="name" className="font-mono text-sm">
+                              {t("contact.nameLabel")}
+                           </Label>
                            <Input
                               id="name"
                               name="name"
-                              placeholder={t("Your name")}
+                              placeholder={t("contact.namePlaceholder")}
                               required
                               className="bg-card border-border font-mono text-sm"
                            />
                         </div>
 
                         <div className="space-y-2">
-                           <Label htmlFor="email" className="font-mono text-sm">{t("Email")}</Label>
+                           <Label htmlFor="email" className="font-mono text-sm">
+                              {t("contact.emailLabel")}
+                           </Label>
                            <Input
                               id="email"
                               name="email"
                               type="email"
-                              placeholder={t("your@email.com")}
+                              placeholder={t("contact.emailPlaceholder")}
                               required
                               className="bg-card border-border font-mono text-sm"
                            />
@@ -94,11 +102,13 @@ export default function Contact() {
                            <Label
                               htmlFor="message"
                               className="font-mono text-sm"
-                           >{t("Message")}</Label>
+                           >
+                              {t("Message")}
+                           </Label>
                            <Textarea
                               id="message"
                               name="message"
-                              placeholder={t("Tell me about your project...")}
+                              placeholder={t("contact.messagePlaceholder")}
                               rows={6}
                               required
                               className="bg-card border-border font-mono text-sm resize-none"
@@ -111,9 +121,11 @@ export default function Contact() {
                            className="font-mono"
                         >
                            {isSubmitting ? (
-                              t("Sending...")
+                              t("contact.send")
                            ) : (
-                              <>{t("Send Message")}<Send className="ml-2 h-4 w-4" />
+                              <>
+                                 {t("contact.send")}
+                                 <Send className="ml-2 h-4 w-4" />
                               </>
                            )}
                         </Button>
@@ -122,7 +134,7 @@ export default function Contact() {
 
                   {/* Social Links */}
                   <div className="min-w-0">
-                     <CodeDivider label={t("Connect")} />
+                     <CodeDivider label={t("contact.connectTitle")} />
 
                      <div className="space-y-6">
                         {socialLinks.map((link) => (
@@ -150,8 +162,12 @@ export default function Contact() {
 
                      {/* Availability */}
                      <div className="mt-8 p-4 bg-card border border-border rounded-lg">
-                        <p className="font-mono text-xs text-muted-foreground mb-2">{t("Availability")}</p>
-                        <p className="text-sm text-foreground">{t("Currently open to new opportunities and freelance projects.")}</p>
+                        <p className="font-mono text-xs text-muted-foreground mb-2">
+                           {t("contact.availabilityLabel")}
+                        </p>
+                        <p className="text-sm text-foreground">
+                           {t("contact.availabilityText")}
+                        </p>
                      </div>
                   </div>
                </div>

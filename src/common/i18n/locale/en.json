@@ -1,0 +1,200 @@
+{
+  "nav": {
+    "home": "home",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "home": {
+    "badge": "Middle Developer",
+    "titleLine1": "Hi, I'm Arnaud RAKOTONIRINA.",
+    "titleLine2": "I build reliable digital systems",
+    "intro": "A developer focused on building products that scale, perform, and deliver real impact. Working at the intersection of engineering, product, and design to turn complex problems into elegant solutions.",
+    "viewWork": "View Work",
+    "featuredWork": "Featured Work",
+    "viewAll": "View all projects"
+  },
+  "work": {
+    "title": "Work",
+    "intro": "A selection of projects showcasing systems engineering, product development, and technical problem-solving. Each project represents real challenges solved with measurable impact.",
+    "projects": "Projects"
+  },
+  "projectDetail": {
+    "back": "Back to Work",
+    "notFoundTitle": "Project Not Found",
+    "notFoundText": "The project you're looking for doesn't exist.",
+    "challenges": "Challenges",
+    "features": "Features",
+    "impact": "Impact",
+    "viewCode": "View Code",
+    "liveDemo": "Live Demo"
+  },
+  "about": {
+    "title": "About",
+    "intro": "I'm <name>{{name}} </name>, a Full Stack Software Engineer with 3 years of professional experience building and maintaining web applications, backend services, and scalable software solutions.",
+    "paragraph2": "I've worked on diverse projects, from business applications to intelligent document processing platforms, contributing to both frontend and backend development. My experience includes designing REST APIs, developing microservices, integrating cloud services, and implementing AI-powered features.",
+    "paragraph3": "I enjoy solving technical challenges and transforming business requirements into reliable, maintainable, and efficient software. I'm particularly interested in Java/Spring Boot, React, cloud technologies, and AI integration.",
+    "skillsTitle": "Skills",
+    "stackTitle": "Stack",
+    "experienceTitle": "Experience",
+    "experience": [
+      "3 years of professional experience",
+      "Freelance Software Development",
+      "Professional experience in an IT consulting company"
+    ],
+    "skills": [
+      "Full Stack Development",
+      "Backend Engineering",
+      "Frontend Development",
+      "REST API Development",
+      "Microservices Architecture",
+      "Cloud Integration",
+      "Application Maintenance & Optimization",
+      "Database Design"
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Have a project in mind or want to discuss opportunities? I'm always open to interesting conversations and collaborations.",
+    "sendTitle": "Send a Message",
+    "connectTitle": "Connect",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your@email.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell me about your project...",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "toastTitle": "Message sent",
+    "toastDescription": "Thanks for reaching out. I'll get back to you soon.",
+    "availabilityLabel": "Availability",
+    "availabilityText": "Currently open to new opportunities and freelance projects."
+  },
+  "projects": {
+    "plateforme-tdi-multi-client": {
+      "name": "TDI (Intelligent Document Processing) Multi-Client Platform",
+      "description": "Multi-client SaaS platform for automated data ingestion and extraction from heterogeneous documents (invoices, bank statements, identity documents). Designed a microservices architecture with an asynchronous pipeline, strict data isolation between clients, secured inter-service communication, and load testing on a Kubernetes cluster.",
+      "fullDescription": "TDIMC (Multi-Client Intelligent Document Processing) is a distributed enterprise solution built on Google Cloud Platform that automates end to end the digitization, classification and data extraction of heterogeneous documents.\n\nDesigned as an event-driven microservices architecture, the platform strictly isolates the data, configurations and processing quotas of each client organization. When a document is uploaded to cloud storage, an asynchronous chain (Eventarc, Pub/Sub, Cloud Functions) analyzes its metadata and routes it to a Stream pipeline (immediate single-document processing) or a Batch pipeline (grouping to absorb peak loads). Decoupling the dispatcher from the AI extraction workers through Cloud Tasks ensures smooth scaling without saturating the Vertex AI APIs. Validated results are then exported to clients' external information systems.",
+      "impact": "Digitization of document information and reduced processing time, with an asynchronous pipeline replacing manual data entry; data isolation between clients; results retrieved by clients' external information systems through automated export and webhooks",
+      "challenges": [
+        { "title": "Parallel load per client", "text": "keeping the platform responsive when several clients submit large volumes at the same time, without one client monopolizing resources or API quotas." },
+        { "title": "Dynamic modeling per document type", "text": "ensuring pipeline consistency when each document type has its own fields, storage and processing mode." },
+        { "title": "Data isolation (multi-tenancy)", "text": "isolating files, configurations, databases and authentication flows between organizations sharing the same infrastructure." },
+        { "title": "Traffic spikes and AI quotas", "text": "decoupling via Cloud Tasks and regulating parallelism per client to prevent worker overload and Vertex AI rate-limit errors." },
+        { "title": "Resilience and fault tolerance", "text": "retries, dead-letter queues (DLQ) and idempotency to guarantee end-to-end reliability." },
+        { "title": "Securing distributed flows", "text": "systematic validation of JWT tokens issued by Keycloak on inter-service communications and cloud triggers." }
+      ],
+      "features": [
+        { "title": "Document typing and custom fields", "text": "document classification by type, with a tailored configuration of the fields to extract for each document type." },
+        { "title": "Storage and processing mode per document type", "text": "storage and processing (Stream or Batch) specific to each document type." },
+        { "title": "Dynamic multi-tenant architecture", "text": "automatic provisioning of isolated resources (buckets, configurations, data spaces) when a client is onboarded." },
+        { "title": "Asynchronous event-driven ingestion", "text": "detection of new uploads in Google Cloud Storage via Eventarc and Pub/Sub, triggering Cloud Functions for pre-processing and metadata enrichment." },
+        { "title": "Dual Stream and Batch pipeline", "text": "urgent documents processed immediately, and large volumes scheduled in batches, without impacting overall performance." },
+        { "title": "AI extraction and structuring", "text": "extraction of configured fields via Vertex AI, with persistence in PostgreSQL." },
+        { "title": "Automated export and webhooks", "text": "sending validated results and notifications to external systems, such as Odoo." },
+        { "title": "Centralized identity management", "text": "role- and client-based access control via Keycloak, securing the interface and inter-service calls." }
+      ]
+    },
+    "plateforme-ged": {
+      "name": "Electronic Document Management Platform (GED)",
+      "description": "Digitization of agreement slip (bordereau d'agréage) processing, previously manual, error-prone and hard to track. Front-end and back-end development, with structured and searchable archiving, and integration of an agnostic AI module.",
+      "fullDescription": "The GED platform digitizes the processing of agreement slips (bordereaux d'agréage, BA), previously manual, error-prone and hard to track. An AI service automatically extracts the data from the slip image. The user then checks this data in a correction interface, opens the source BA in a dedicated window to verify each value, fixes the errors flagged by a color code, and validates. The validated data updates the BA in the GAMPL service, and the slip is archived in the GED with its image.",
+      "impact": "Fewer data entry errors and shorter processing time for slips; structured and traceable archiving",
+      "challenges": [
+        { "title": "Image quality and extraction", "text": "improving image quality before extraction (deskewing, contrast, cropping with OpenCV) to make the AI results more reliable." },
+        { "title": "Reliability of extracted data", "text": "the AI can make mistakes. The system must prevent unvalidated data from reaching GAMPL or the archive, and make errors visible so the user can correct them." },
+        { "title": "Real-time consistency checks", "text": "totals must be recalculated on every change and stay correct across several groups of rows, without slowing down the interface." }
+      ],
+      "features": [
+        { "title": "Automatic slip extraction", "text": "an AI service analyzes the agreement slip image and extracts its data (codes, names, daily weights, passage times, counter-weighing, number of crates)." },
+        { "title": "Online checking and correction", "text": "the user sees the extracted data in an editable table, organized by week, and corrects values directly in the cells." },
+        { "title": "Source consultation", "text": "a link opens the slip image in a separate window, to compare the correction with the original document." },
+        { "title": "Color-coded consistency checks", "text": "daily totals and weekly weights are recalculated on every edit, and discrepancies are highlighted in yellow or red." },
+        { "title": "BA validation and update", "text": "once validated, the data updates the slip in the GAMPL service." },
+        { "title": "GED archiving", "text": "the validated slip is saved in the archive with its image, for structured and traceable consultation." }
+      ]
+    },
+    "onboarding-rh-chatbot-rag": {
+      "name": "OnBoarding RH: RAG Chatbot for Employee Assistance",
+      "description": "RAG chatbot for employees, relying on a document knowledge base indexed in Qdrant. Contributed to the administration space (user, document and quota management), the back-office interface, the Chat service and the chat interface, and to fixing vulnerabilities identified in a security audit.",
+      "fullDescription": "OnBoarding RH is a chatbot based on retrieval-augmented generation (RAG), designed to help employees quickly find answers to their questions from the company's internal documents. Documents are uploaded to Google Cloud Storage, then sent to an AI ingestion service that indexes them in Qdrant. When an employee asks a question, the Chat service searches this base for relevant information and passes it to the AI service to generate the answer.\n\nThe solution comprises four components: a back-office for managing users, documents and quotas, an administration interface with a dashboard and preferences, a Chat service that manages message history and quota control, and a chat interface. My role covered developing these components and fixing the vulnerabilities identified in a security audit. The AI ingestion and chat services were developed by another team.",
+      "impact": "Natural-language assistance available to employees, with answers grounded in company documents; usage control through per-user quotas; vulnerabilities identified by the audit fixed",
+      "challenges": [
+        { "title": "Real-time quota control", "text": "counters must be accurate and updated on every exchange, to trigger the warning at 15 exchanges and the block at 25 messages per day, without any discrepancy between the back-office and the chat." },
+        { "title": "Document ingestion pipeline", "text": "a document must travel from Google Cloud Storage to the ingestion service and then to Qdrant without loss, with clear tracking of its status." },
+        { "title": "Real-time communication", "text": "chatbot responses must stream in as they are generated via WebSocket, while handling reconnections." },
+        { "title": "Fixing vulnerabilities", "text": "addressing the flaws raised by the audit across the four components, without functional regressions in services that communicate with each other." }
+      ],
+      "features": [
+        { "title": "User management", "text": "creation and administration of accounts from the back-office." },
+        { "title": "Document management", "text": "upload of documents to Google Cloud Storage, then sent to the AI ingestion service for indexing in Qdrant." },
+        { "title": "Quota settings", "text": "warning at 15 exchanges, block at 25 messages per day, and a limit of 3,000 messages per month." },
+        { "title": "User preferences", "text": "choice of theme and language from the back-office interface." },
+        { "title": "Dashboard", "text": "view of the quotas consumed per user." },
+        { "title": "Conversational chat", "text": "message history is stored, relevant information is retrieved through the AI service, and a message is shown when the quota is reached." }
+      ]
+    },
+    "rapprochement-bancaire-operateurs-mobiles": {
+      "name": "Bank and Mobile Operator Reconciliation Application",
+      "description": "Web application automating the reconciliation of transaction data between mobile operators and the bank. Automatic detection and correction of anomalies, generation of reports and Excel files, and a dashboard tracking balances with monthly trends.",
+      "fullDescription": "Web application for the automated reconciliation of transaction data between mobile operators (Airtel, Orange, Telma) and the bank. Previously carried out manually in Excel, reconciliation made it difficult to detect debits and credits made in error. The application compares the transactions of each source, detects anomalies, automatically corrects the identified cases, and produces the required tracking documents: correction reports, Excel files and a balance dashboard.",
+      "impact": "Automation of bank reconciliation and anomaly detection, previously done manually in Excel",
+      "challenges": [
+        { "title": "Reliable matching", "text": "matching on the amount alone is not enough. Real discrepancies often come from dates shifted by one day, fees added on one side only, truncated references or duplicates. The engine combines several keys and tolerances, and handles one-to-many and many-to-one cases." },
+        { "title": "Anomaly classification", "text": "distinguishing a transaction missing on one side, a different amount, a different date and a duplicate, since each type requires different handling and the logic must stay readable for the accounting team." },
+        { "title": "Performance with growing volumes", "text": "for about a thousand lines per period, a nested-loop approach is acceptable, but indexing the data by matching key keeps the structure sound as volumes grow." },
+        { "title": "Financial data security", "text": "authentication and role management limit access to each operator's and the bank's data, and traceability records who validated which correction." }
+      ],
+      "features": [
+        { "title": "Transaction comparison", "text": "between mobile operators and the bank, after normalizing their respective formats." },
+        { "title": "Anomaly detection", "text": "in the operator's data as well as the bank's: transactions missing on one side, amount or date discrepancies, duplicates." },
+        { "title": "Automatic correction", "text": "of detected anomalies, with every action logged." },
+        { "title": "Correction reports", "text": "generated to document the corrections made." },
+        { "title": "Excel export", "text": "of reconciliation results, replacing manual processing." },
+        { "title": "Dashboard", "text": "showing the balances of each operator and of the bank, their monthly trend, and the gap between them." },
+        { "title": "Authentication and user management", "text": "to restrict data access and track each user's actions." }
+      ]
+    },
+    "module-messagerie-poker-apply": {
+      "name": "Instant Messaging Module: Poker Apply Application",
+      "description": "Integration of an instant messaging module into the Poker Apply mobile app, a social network for poker players. Real-time messages, file sharing (PDF, image, video, audio), group chats, typing indicator and audio and video calls. Built with React Native and SendBird.",
+      "fullDescription": "Integration of an instant messaging module into Poker Apply, a social network for poker players whose map lets users locate other players. My mission covered the chat module only: allowing players to communicate in real time, privately or in groups, share files, and make audio and video calls, directly from the mobile app.",
+      "impact": "Messaging module integrated into the mobile app: real-time messages, file sharing and audio and video calls",
+      "challenges": [
+        { "title": "Heterogeneous file sharing", "text": "each type (PDF, image, video, audio) has its own size, format and display constraints. Files must be validated before sending, previewed appropriately, and upload progress must be handled." },
+        { "title": "Audio and video calls", "text": "they depend on phone permissions (microphone, camera), on managing the call lifecycle (ringing, accepting, declining, unexpected end) and on background behavior." },
+        { "title": "UI/UX integration from Figma", "text": "translating the mockups into faithful React Native screens across different screen sizes and platforms, while respecting the states and interactions defined by the design." }
+      ],
+      "features": [
+        { "title": "Real-time messages", "text": "instant sending and receiving, with a typing indicator." },
+        { "title": "Multi-format file sharing", "text": "PDF, images, videos and audio." },
+        { "title": "Group chats", "text": "creation of group conversations." },
+        { "title": "Audio and video calls", "text": "between users, from the mobile app." }
+      ]
+    },
+    "application-gestion-statistiques-indicateurs": {
+      "name": "Statistics Management Web Application and Indicator Calculation Automation",
+      "description": "Web application for collecting, processing and visualizing statistical data. Data is imported from Excel files, transformed into indicators and presented in charts. Designed and built the import module, automated indicator calculation, visualizations, and CSV and Excel exports.",
+      "fullDescription": "Web application for collecting, processing and visualizing statistical data, built for a public statistics institute. Before this application, statistical data was collected and processed largely by hand, which made indicator calculation slow and error-prone. The application imports data from Excel files, normalizes it and stores it in a centralized database. It then automatically calculates the indicators, presents them as charts, and exports results and reports to CSV or Excel.",
+      "impact": "Automation of statistical indicator calculation, previously done manually; centralization of data imported from Excel; results exported to CSV and Excel",
+      "challenges": [
+        { "title": "Heterogeneous Excel imports", "text": "files do not always follow the same structure (shifted columns, different headers, missing values). Data must be validated and normalized before being stored." },
+        { "title": "Calculation reliability", "text": "indicators must stay accurate regardless of the source. Formulas are centralized to avoid discrepancies between views and exports." },
+        { "title": "Export consistency", "text": "CSV and Excel files must faithfully reflect the data and results shown on screen." },
+        { "title": "Chart performance", "text": "chart rendering must stay smooth as data volumes grow." }
+      ],
+      "features": [
+        { "title": "Excel data import", "text": "statistical data imported from Excel files into the database, with validation before storage." },
+        { "title": "Statistical data management", "text": "collection and centralization of data from different sources." },
+        { "title": "Automated indicator calculation", "text": "automatic calculation of statistical indicators from the imported data." },
+        { "title": "Data visualization", "text": "statistics presented as charts." },
+        { "title": "Export", "text": "data and reports in CSV and Excel formats." },
+        { "title": "Authentication and user management", "text": "secure login and account management." }
+      ]
+    }
+  },
+  "skills": {
+    "technologies": "Technologies"
+  }
+}

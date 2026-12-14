@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Github, Linkedin, Mail } from "lucide-react";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import { useTranslation } from "react-i18next";
 
 const socialLinks = [
    { href: "https://github.com", icon: Github, label: "GitHub" },
@@ -9,7 +9,7 @@ const socialLinks = [
 ];
 
 export function Footer() {
-   const { t } = useLanguage();
+   const { t } = useTranslation();
    const currentYear = new Date().getFullYear();
 
    return (

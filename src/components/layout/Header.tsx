@@ -3,95 +3,126 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-  SheetClose,
-  SheetTitle,
+   Sheet,
+   SheetContent,
+   SheetTrigger,
+   SheetClose,
+   SheetTitle,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 import { DisplayPreferences } from "./DisplayPreferences";
-import { useLanguage } from "@/i18n/LanguageProvider";
-
-const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
 
 export function Header() {
-  const { t } = useLanguage();
-  const location = useLocation();
-  const [isOpen, setIsOpen] = useState(false);
+   const location = useLocation();
+   const [isOpen, setIsOpen] = useState(false);
+   const { t } = useTranslation();
 
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="container flex h-16 items-center justify-between gap-2 px-4 sm:px-8">
-        {/* Logo */}
-        <Link 
-          to="/" 
-          className="font-mono text-sm font-medium text-primary hover:opacity-80 transition-opacity"
-        >
-          {"<arnaud />"}
-        </Link>
+   const navItems = [
+      { href: "/", label: t("nav.home") },
+      { href: "/work", label: t("nav.work") },
+      { href: "/about", label: t("nav.about") },
+      { href: "/contact", label: t("nav.contact") },
+   ];
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8">
-          {navItems.map((item) => (
+   return (
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+         <div className="container flex h-16 items-center justify-between">
+            {/* Logo */}
             <Link
-              key={item.href}
-              to={item.href}
-              className={cn(
-                "font-mono text-sm transition-colors hover:text-primary link-underline",
-                location.pathname === item.href
-                  ? "text-primary"
-                  : "text-muted-foreground"
-              )}
+               to="/"
+               className="font-mono text-sm font-medium text-primary hover:opacity-80 transition-opacity"
             >
-              {t(item.label)}
+               {"<arnaud />"}
             </Link>
-          ))}
-        </nav>
 
-        {/* Mobile Menu */}
-        <div className="flex items-center gap-1">
-        <DisplayPreferences />
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-          <SheetTrigger asChild className="lg:hidden">
-            <Button variant="ghost" size="icon" className="text-foreground">
-              <Menu className="h-5 w-5" />
-              <span className="sr-only">{t("Toggle menu")}</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="w-72 bg-background border-border" closeLabel={t("Close")} aria-describedby={undefined}>
-            <SheetTitle className="sr-only">{t("// Navigation")}</SheetTitle>
-            <div className="flex flex-col gap-6 mt-8">
-              <div className="font-mono text-sm text-primary mb-4">
-                {"// Navigation"}
-              </div>
-              {navItems.map((item) => (
-                <SheetClose asChild key={item.href}>
+            <nav className="hidden md:flex items-center gap-8">
+               {navItems.map((item) => (
                   <Link
-                    to={item.href}
-                    className={cn(
-                      "font-mono text-lg transition-colors hover:text-primary py-2",
-                      location.pathname === item.href
-                        ? "text-primary"
-                        : "text-muted-foreground"
-                    )}
-                    onClick={() => setIsOpen(false)}
+                     key={item.href}
+                     to={item.href}
+                     className={cn(
+                        "font-mono text-sm transition-colors hover:text-primary link-underline",
+                        location.pathname === item.href
+                           ? "text-primary"
+                           : "text-muted-foreground",
+                     )}
                   >
-                    <span className="text-primary mr-2">→</span>
-                  {t(item.label)}
+                     {item.label}
                   </Link>
-                </SheetClose>
-              ))}
+               ))}
+            </nav>
+
+            {/* Mobile Menu */}
+            <div className="flex items-center gap-1">
+               <DisplayPreferences />
             </div>
-          </SheetContent>
-        </Sheet>
-        </div>
-      </div>
-    </header>
-  );
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+               <SheetTrigger asChild className="lg:hidden">
+                  <Button
+                     variant="ghost"
+                     size="icon"
+                     className="text-foreground"
+                  >
+                     <Menu className="h-5 w-5" />
+                     <span className="sr-only">{t("Toggle menu")}</span>
+                  </Button>
+               </SheetTrigger>
+               <SheetContent
+                  side="right"
+                  className="w-72 bg-background border-border"
+                  closeLabel={t("Close")}
+                  aria-describedby={undefined}
+               >
+                  <div className="flex flex-col gap-6 mt-8">
+                     <div className="font-mono text-sm text-primary mb-4">
+                        {"// Navigation"}
+                     </div>
+                     {/* Desktop Navigation */}
+
+                     {/* Mobile Menu */}
+                     <Sheet open={isOpen} onOpenChange={setIsOpen}>
+                        <SheetTrigger asChild className="md:hidden">
+                           <Button
+                              variant="ghost"
+                              size="icon"
+                              className="text-foreground"
+                           >
+                              <Menu className="h-5 w-5" />
+                              <span className="sr-only">Toggle menu</span>
+                           </Button>
+                        </SheetTrigger>
+                        <SheetContent
+                           side="right"
+                           className="w-72 bg-background border-border"
+                        >
+                           <div className="flex flex-col gap-6 mt-8">
+                              {navItems.map((item) => (
+                                 <SheetClose asChild key={item.href}>
+                                    <Link
+                                       to={item.href}
+                                       className={cn(
+                                          "font-mono text-lg transition-colors hover:text-primary py-2",
+                                          location.pathname === item.href
+                                             ? "text-primary"
+                                             : "text-muted-foreground",
+                                       )}
+                                       onClick={() => setIsOpen(false)}
+                                    >
+                                       <span className="text-primary mr-2">
+                                          →
+                                       </span>
+                                       {item.label}
+                                    </Link>
+                                 </SheetClose>
+                              ))}
+                           </div>
+                        </SheetContent>
+                     </Sheet>
+                  </div>
+               </SheetContent>
+            </Sheet>
+         </div>
+      </header>
+   );
 }

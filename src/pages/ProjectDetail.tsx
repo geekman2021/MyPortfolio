@@ -1,16 +1,23 @@
-import { useLanguage } from "@/i18n/LanguageProvider";
 import { useParams, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { CodeDivider } from "@/components/ui/CodeDivider";
 import { TechTag } from "@/components/ui/TechTag";
 import { ArrowLeft, CloudCog, ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getProjectBySlug } from "@/data/project.data";
+import { getProjectBySlug, ProjectHighlight } from "@/data/project.data";
+import { useTranslation } from "react-i18next";
 
 export default function ProjectDetail() {
-   const { t } = useLanguage();
+   const { t } = useTranslation();
    const { slug } = useParams<{ slug: string }>();
    const project = slug ? getProjectBySlug(slug) : undefined;
+   const challenges = t(`projects.${project.slug}.challenges`, {
+      returnObjects: true,
+   }) as ProjectHighlight[];
+
+   const features = t(`projects.${project.slug}.features`, {
+      returnObjects: true,
+   }) as ProjectHighlight[];
 
    if (!project) {
       return (
@@ -18,11 +25,17 @@ export default function ProjectDetail() {
             <section className="py-20">
                <div className="container">
                   <div className="text-center">
-                     <h1 className="text-3xl font-bold text-foreground mb-4">{t("Project Not Found")}</h1>
-                     <p className="text-muted-foreground mb-8">{t("The project you're looking for doesn't exist.")}</p>
+                     <h1 className="text-3xl font-bold text-foreground mb-4">
+                        {t("projectDetail.notFoundTitle")}
+                     </h1>
+                     <p className="text-muted-foreground mb-8">
+                        {t("projectDetail.notFoundTitle")}
+                     </p>
                      <Button asChild>
                         <Link to="/work">
-                           <ArrowLeft className="mr-2 h-4 w-4" />{t("Back to Work")}</Link>
+                           <ArrowLeft className="mr-2 h-4 w-4" />
+                           {t("projectDetail.back")}
+                        </Link>
                      </Button>
                   </div>
                </div>
@@ -40,15 +53,17 @@ export default function ProjectDetail() {
                   to="/work"
                   className="inline-flex items-center font-mono text-sm text-muted-foreground hover:text-primary transition-colors mb-8 opacity-0 animate-fade-in-up"
                >
-                  <ArrowLeft className="mr-2 h-4 w-4" />{t("Back to Work")}</Link>
+                  <ArrowLeft className="mr-2 h-4 w-4" />
+                  {t("projectDetail.back")}
+               </Link>
 
                {/* Project Header */}
                <div className="mb-12 opacity-0 animate-fade-in-up stagger-1">
                   <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                     {t(project.name)}
+                     {t(`projects.${project.slug}.name`)}
                   </h1>
                   <p className="text-lg text-muted-foreground leading-relaxed mb-6 whitespace-pre-line">
-                     {t(project.fullDescription)}
+                     {t(`projects.${project.slug}.fullDescription`)}
                   </p>
 
                   {/* Tech Stack */}
@@ -61,8 +76,8 @@ export default function ProjectDetail() {
                   {/* Impact */}
                   <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
                      <span className="font-mono text-sm text-primary">
-                        <span className="text-muted-foreground"></span>{t("Impact:")}{" "}
-                        {t(project.impact)}
+                        <span className="text-muted-foreground"></span>
+                        {t("Impact")}: {t(`projects.${project.slug}.impact`)}
                      </span>
                   </div>
                </div>
@@ -74,8 +89,11 @@ export default function ProjectDetail() {
                {/* Challenges */}
                <div className="mb-12 opacity-0 animate-fade-in-up stagger-3">
                   <ul className="space-y-3">
-                     {project.challenges.map((item) => (
-                        <li key={t(item.title)} className="flex items-start gap-3">
+                     {challenges.map((item) => (
+                        <li
+                           key={t(item.title)}
+                           className="flex items-start gap-3"
+                        >
                            <span className="font-mono text-primary mt-1">
                               →
                            </span>
@@ -97,8 +115,11 @@ export default function ProjectDetail() {
                {/* Features */}
                <div className="mb-12 opacity-0 animate-fade-in-up stagger-4">
                   <ul className="space-y-3">
-                     {project.features.map((item) => (
-                        <li key={t(item.title)} className="flex items-start gap-3">
+                     {features.map((item) => (
+                        <li
+                           key={t(item.title)}
+                           className="flex items-start gap-3"
+                        >
                            <span className="font-mono text-primary mt-1">
                               ✓
                            </span>
@@ -116,9 +137,13 @@ export default function ProjectDetail() {
                {/* Action Buttons */}
                <div className="flex flex-wrap gap-4 pt-8 border-t border-border opacity-0 animate-fade-in-up stagger-4">
                   <Button variant="outline" className="font-mono" disabled>
-                     <Github className="mr-2 h-4 w-4" />{t("View Code")}</Button>
+                     <Github className="mr-2 h-4 w-4" />
+                     {t("projectDetail.viewCode")}
+                  </Button>
                   <Button variant="outline" className="font-mono" disabled>
-                     <ExternalLink className="mr-2 h-4 w-4" />{t("Live Demo")}</Button>
+                     <ExternalLink className="mr-2 h-4 w-4" />
+                     {t("projectDetail.liveDemo")}
+                  </Button>
                </div>
             </div>
          </section>

@@ -1,20 +1,27 @@
-import { useLanguage } from "@/i18n/LanguageProvider";
 import { Layout } from "@/components/layout/Layout";
 import { CodeDivider } from "@/components/ui/CodeDivider";
 import { TechTag } from "@/components/ui/TechTag";
 import portraitAsset from "@/assets/arnaud-portrait.jpg.asset.json";
 import { stack } from "@/data/stack.data";
 import { skills } from "@/data/skill.data";
+import { Trans, useTranslation } from "react-i18next";
+import yarnPortrait from "@/assets/Yarn-gemini.jfif";
 
 export default function About() {
-   const { t } = useLanguage();
+   const { t } = useTranslation();
+   const experiences = t("about.experience", {
+      returnObjects: true,
+   }) as String[];
+
    return (
       <Layout>
          <section className="py-20">
             <div className="container">
                {/* Page Header */}
                <div className="max-w-3xl mb-12 opacity-0 animate-fade-in-up">
-                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("About")}</h1>
+                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                     {t("about.title")}
+                  </h1>
                </div>
 
                <div className="grid gap-16 lg:grid-cols-3">
@@ -23,23 +30,34 @@ export default function About() {
                      <div className="mb-8 opacity-0 animate-fade-in-up stagger-1">
                         <div className="relative w-40 h-52 md:w-48 md:h-64 rounded-lg overflow-hidden border-2 border-primary/30 transition-all duration-300 hover:border-primary">
                            <img
-                              src={portraitAsset.url}
+                              src={yarnPortrait}
                               alt="Arnaud RAKOTONIRINA"
                               className="w-full h-full object-cover object-center"
                            />
                         </div>
                      </div>
                      <div className="opacity-0 animate-fade-in-up stagger-1">
-                        <p className="text-lg text-foreground leading-relaxed">{t("I'm")}{" "}
-                           <span className="text-primary font-medium">
-                              Arnaud RAKOTONIRINA
-                           </span>{t(",a Full Stack Software Engineer with 3 years of professional experience building and maintaining web applications, backend services, and scalable software solutions.")}</p>
+                        <p className="text-lg text-foreground leading-relaxed">
+                           <Trans
+                              i18nKey="about.intro"
+                              values={{ name: "Arnaud RAKOTONIRINA" }}
+                              components={{
+                                 name: (
+                                    <span className="text-primary font-medium" />
+                                 ),
+                              }}
+                           />
+                        </p>
                      </div>
                      <div className="opacity-0 animate-fade-in-up stagger-2">
-                        <p className="text-muted-foreground leading-relaxed">{t("I've worked on diverse projects, from business applications to intelligent document processing platforms, contributing to both frontend and backend development. My experience includes designing REST APIs, developing microservices, integrating cloud services, and implementing AI-powered features.")}</p>
+                        <p className="text-muted-foreground leading-relaxed">
+                           {t("about.paragraph2")}
+                        </p>
                      </div>
                      <div className="opacity-0 animate-fade-in-up stagger-3">
-                        <p className="text-muted-foreground leading-relaxed">{t("I enjoy solving technical challenges and transforming business requirements into reliable, maintainable, and efficient software. I'm particularly interested in Java/Spring Boot, React, cloud technologies, and AI integration.")}</p>
+                        <p className="text-muted-foreground leading-relaxed">
+                           {t("about.paragraph3")}
+                        </p>
                      </div>
                      {/* 
                      <div className="opacity-0 animate-fade-in-up stagger-3">
@@ -77,7 +95,8 @@ export default function About() {
                   <div className="space-y-8">
                      {/* Skills */}
                      <div className="opacity-0 animate-fade-in-up stagger-2">
-                        <h2 className="font-mono text-sm text-primary mb-4">{t("Skills")}{" "}
+                        <h2 className="font-mono text-sm text-primary mb-4">
+                           {t("about.skillsTitle")}{" "}
                         </h2>
                         <ul className="space-y-2">
                            {skills.map((skill) => (
@@ -94,7 +113,8 @@ export default function About() {
 
                      {/* Tech Stack */}
                      <div className="opacity-0 animate-fade-in-up stagger-3">
-                        <h2 className="font-mono text-sm text-primary mb-4">{t("Stack")}{" "}
+                        <h2 className="font-mono text-sm text-primary mb-4">
+                           {t("about.stackTitle")}{" "}
                         </h2>
                         <div className="flex flex-wrap gap-2">
                            {stack.map((tech) => (
@@ -105,12 +125,13 @@ export default function About() {
 
                      {/* Experience */}
                      <div className="opacity-0 animate-fade-in-up stagger-4">
-                        <h2 className="font-mono text-sm text-primary mb-4">{t("Experience")}{" "}
+                        <h2 className="font-mono text-sm text-primary mb-4">
+                           {t("about.experienceTitle")}
                         </h2>
                         <div className="space-y-3 text-sm text-muted-foreground">
-                           <p>{t("3 years of professional experience")}</p>
-                           <p>{t("Freelance Software Development")}</p>
-                           <p>{t("Professional experience in an IT consulting company")}</p>
+                           {experiences.map((xp, index) => (
+                              <p key={index}>{xp}</p>
+                           ))}
                         </div>
                      </div>
                   </div>

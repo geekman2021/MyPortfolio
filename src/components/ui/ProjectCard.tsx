@@ -1,8 +1,9 @@
-import { useLanguage } from "@/i18n/LanguageProvider";
-import { Link } from "react-router-dom";
-import { TechTag } from "./TechTag";
+// import { useLanguage } from "@/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { TechTag } from "./TechTag";
 
 interface ProjectCardProps {
    name: string;
@@ -21,7 +22,8 @@ export function ProjectCard({
    slug,
    className,
 }: ProjectCardProps) {
-   const { t } = useLanguage();
+   const { t } = useTranslation();
+
    return (
       <Link to={`/work/${slug}`}>
          <article
@@ -53,8 +55,8 @@ export function ProjectCard({
             {/* Impact */}
             <div className="pt-4 border-t border-border">
                <span className="font-mono text-xs text-primary">
-                  <span className="text-muted-foreground"></span>{t("Impact:")}{" "}
-                  {t(impact)}
+                  <span className="text-muted-foreground"></span>
+                  {t("Impact:")} {t(impact)}
                </span>
             </div>
          </article>
